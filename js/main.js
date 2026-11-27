@@ -106,11 +106,20 @@
 
   // tras cambiar de pantalla, ignorar Espacio/Enter un instante (evita que una pulsación encadene
   // fin de batalla → campamento → ¡Atacar! o menú → Continuar sin querer)
+  // El bloqueo arranca al cambiar `state` (cada fotograma y tras procesar una tecla), no al
+  // llegar la pulsación siguiente: si no, esa primera tecla se descartaba siempre.
   let okLock = 0, lastState = 'menu';
-  function handleKeys() {
-    for (const code of Input.take()) {
+  function armOkLock() {
+    if (state !== lastState) {
       // tras una batalla el bloqueo es más largo (spam de Espacio en resultado → mapa → ¡Atacar!)
-      if (state !== lastState) { okLock = lastState === 'play' || lastState === 'cdone' ? 0.5 : 0.25; lastState = state; }
+      okLock = lastState === 'play' || lastState === 'cdone' ? 0.5 : 0.25;
+      lastState = state;
+    }
+  }
+  function handleKeys() {
+    armOkLock();
+    for (const code of Input.take()) {
+      try {
       if (isOK(code) && okLock > 0 && state !== 'play') continue;
       if (state === 'menu') {
         const n = menu.opts.length;
@@ -191,6 +200,7 @@
         if (camp) { const a = anyAct(code); if (a) game.handle(0, a); }
         else for (const side of [0, 1]) { const a = act(code, side); if (a) game.handle(side, a); }
       }
+      } finally { armOkLock(); }
     }
   }
 

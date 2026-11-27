@@ -79,6 +79,10 @@ Cada uno elige una raza y confirma. El mapa se elige al azar. No hay oro ni tien
 
 Aelthir, Kharum, Valemark, Brutekar, Thraghul, Ossari y Ghorvak. Cada una tiene su campeón y un estilo distinto.
 
+## Corrección de teclado (versión web)
+
+Tras cambiar de pantalla (por ejemplo, al elegir raza o al mapa), la primera pulsación de Espacio o Intro ya no se pierde. Una tecla que sigas pulsando no confirma dos veces. La forma de jugar no cambia.
+
 ## Aviso
 
 Es un prototipo, sin garantía. Todos los derechos reservados.
