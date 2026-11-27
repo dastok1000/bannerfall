@@ -1,0 +1,301 @@
+{
+  "product": "BANNERFALL",
+  "format": "ogg (vorbis)",
+  "sample_rate": 44100,
+  "channels": 1,
+  "root": "assets/sfx/",
+  "version": "v3-fx-hits3-music1",
+  "author": "Deidara",
+  "notes": "Full redesign v3 (síntesis nueva desde cero, tools/sfx_hits_v3.py, seed 20261103). Loader debe preferir impact_*_v3 > impact_*_v2 > impact_* base, y hit_*_v3 > hit_*. hit_* base reemplazados con el mismo contenido v3. MD5 de todo v3 ≠ generaciones previas. Sin IP; sin chillidos agudos en wail/magic. | Música v1 (tools/music_v3.py, seed 20261103): música stereo 44100, loops circulares sin costura. Menú a nivel completo (loader ya aplica master×0.4); battle_* intencionalmente bajos (peak ~0.32–0.35) → sugerido vol 0.22–0.28 bajo los hits. music_battle.ogg = copia byte-idéntica de music_battle_01.ogg para el loader actual.",
+  "prefer": {
+    "impact_stone": [
+      "impact_stone_v3",
+      "impact_stone_v2",
+      "impact_stone"
+    ],
+    "impact_calx": [
+      "impact_calx_v3",
+      "impact_calx_v2",
+      "impact_calx"
+    ],
+    "impact_mire": [
+      "impact_mire_v3",
+      "impact_mire_v2",
+      "impact_mire"
+    ],
+    "impact_wail": [
+      "impact_wail_v3",
+      "impact_wail_v2",
+      "impact_wail"
+    ],
+    "hit_melee": [
+      "hit_melee_v3",
+      "hit_melee"
+    ],
+    "hit_slash": [
+      "hit_slash_v3",
+      "hit_slash"
+    ],
+    "hit_blunt": [
+      "hit_blunt_v3",
+      "hit_blunt"
+    ],
+    "hit_magic": [
+      "hit_magic_v3",
+      "hit_magic"
+    ]
+  },
+  "sounds": [
+    {
+      "id": "proj_stone",
+      "file": "proj_stone.ogg",
+      "description": "Escupitajo de canto + grava (Thraghul)",
+      "duration_s": 0.28,
+      "md5": "e8b15d939e7f210cb41b067941bb69c5"
+    },
+    {
+      "id": "proj_calx",
+      "file": "proj_calx.ogg",
+      "description": "Virote de hueso seco / click de tiza (Ossari)",
+      "duration_s": 0.2,
+      "md5": "36784d54380b30f040683688244bf3d7"
+    },
+    {
+      "id": "proj_mire",
+      "file": "proj_mire.ogg",
+      "description": "Escupitajo húmedo / lanzamiento de baba (Ghorvak)",
+      "duration_s": 0.32,
+      "md5": "acc6c41bdc6daec9bacf058cc1ede20d"
+    },
+    {
+      "id": "proj_wail",
+      "file": "proj_wail.ogg",
+      "description": "Campana amortiguada + soplo sin viento (Velados), sin chillido",
+      "duration_s": 0.55,
+      "md5": "43761e924ef07b44fb1b4f647dbaa5ba"
+    },
+    {
+      "id": "impact_stone",
+      "file": "impact_stone.ogg",
+      "description": "Golpe de piedra — thump + crack (punch v2) [legacy]",
+      "duration_s": 0.26,
+      "md5": "7743d7e4722d5bcaa3b94fb900a44096"
+    },
+    {
+      "id": "impact_calx",
+      "file": "impact_calx.ogg",
+      "description": "Astilla ósea seca — snap claro (punch v2) [legacy]",
+      "duration_s": 0.18,
+      "md5": "89667fe714af44a4008ee6217277290f"
+    },
+    {
+      "id": "impact_mire",
+      "file": "impact_mire.ogg",
+      "description": "Salpicón húmedo — slap + body (punch v2) [legacy]",
+      "duration_s": 0.32,
+      "md5": "7cd1a0155243251ce15d68a2b2cdcd5e"
+    },
+    {
+      "id": "impact_wail",
+      "file": "impact_wail.ogg",
+      "description": "Impacto sordo Velados — hollow punch + campana muda (punch v2) [legacy]",
+      "duration_s": 0.38,
+      "md5": "f36b6b166c6a87b390897c0b0d70b287"
+    },
+    {
+      "id": "impact_stone_v2",
+      "file": "impact_stone_v2.ogg",
+      "description": "Piedra punch v2 — thump grave + crack (≠ base) [legacy]",
+      "duration_s": 0.28,
+      "md5": "2e7c5a2734cf53d0908ec7fdc46c210a"
+    },
+    {
+      "id": "impact_calx_v2",
+      "file": "impact_calx_v2.ogg",
+      "description": "Calx punch v2 — snap seco más claro (≠ base) [legacy]",
+      "duration_s": 0.16,
+      "md5": "1f3a8406d88c131951737e7718493ba8"
+    },
+    {
+      "id": "impact_mire_v2",
+      "file": "impact_mire_v2.ogg",
+      "description": "Mire punch v2 — slap húmedo + body (≠ base) [legacy]",
+      "duration_s": 0.34,
+      "md5": "ad16f4967700ae85466e6dae8dd7de19"
+    },
+    {
+      "id": "impact_wail_v2",
+      "file": "impact_wail_v2.ogg",
+      "description": "Wail punch v2 — hollow + campana muda (≠ base) [legacy]",
+      "duration_s": 0.4,
+      "md5": "bd6b9d6637e67a149323ed13677175b7"
+    },
+    {
+      "id": "impact_stone_v3",
+      "file": "impact_stone_v3.ogg",
+      "description": "Thraghul v3 — thump FM de roca + crack chirp 3ms + grava dispersa",
+      "duration_s": 0.27,
+      "md5": "120e7ee31dd4d36c643ce8ddeb72b825"
+    },
+    {
+      "id": "impact_calx_v3",
+      "file": "impact_calx_v3.ogg",
+      "description": "Ossari v3 — chasquido triple de hueso/tiza, resonadores agudos secos",
+      "duration_s": 0.15,
+      "md5": "e9de6a86682388330bdaf563d18b8b49"
+    },
+    {
+      "id": "impact_mire_v3",
+      "file": "impact_mire_v3.ogg",
+      "description": "Ghorvak v3 — bofetada húmeda + borboteo ascendente + squelch grave",
+      "duration_s": 0.31,
+      "md5": "fca92b106e57a41ba3a1ad04e73d3a54"
+    },
+    {
+      "id": "impact_wail_v3",
+      "file": "impact_wail_v3.ogg",
+      "description": "Veilbound v3 — thud hueco de tubo + campana inarmónica amortiguada (sin agudos)",
+      "duration_s": 0.46,
+      "md5": "5abf3c6d5e561e8e3a57f8ef10b8423c"
+    },
+    {
+      "id": "hit_melee",
+      "file": "hit_melee.ogg",
+      "description": "Melee v3 — puñetazo de carne/cuerpo: smack + thump saturado (= hit_*_v3, compat)",
+      "duration_s": 0.22,
+      "md5": "d13ca204ad37fb599d9f1aa85aa2a18e"
+    },
+    {
+      "id": "hit_slash",
+      "file": "hit_slash.ogg",
+      "description": "Slash v3 — corte de hoja: barrido metálico + timbre de acero + punch leve (= hit_*_v3, compat)",
+      "duration_s": 0.2,
+      "md5": "37fcb11ce95c328ce3701e05bcfa7881"
+    },
+    {
+      "id": "hit_blunt",
+      "file": "hit_blunt.ogg",
+      "description": "Blunt v3 — boom de maza pesada: caída sub saturada + knock + crujido (= hit_*_v3, compat)",
+      "duration_s": 0.34,
+      "md5": "9c0871bb0316db93d22bde0376493c99"
+    },
+    {
+      "id": "hit_magic",
+      "file": "hit_magic.ogg",
+      "description": "Magic v3 — estallido arcano: brillo FM + trémolo + thump suave (= hit_*_v3, compat)",
+      "duration_s": 0.45,
+      "md5": "ac57e1cc9154a314106b91cb842b893a"
+    },
+    {
+      "id": "hit_melee_v3",
+      "file": "hit_melee_v3.ogg",
+      "description": "Melee v3 — puñetazo de carne/cuerpo: smack + thump saturado",
+      "duration_s": 0.22,
+      "md5": "d13ca204ad37fb599d9f1aa85aa2a18e"
+    },
+    {
+      "id": "hit_slash_v3",
+      "file": "hit_slash_v3.ogg",
+      "description": "Slash v3 — corte de hoja: barrido metálico + timbre de acero + punch leve",
+      "duration_s": 0.2,
+      "md5": "37fcb11ce95c328ce3701e05bcfa7881"
+    },
+    {
+      "id": "hit_blunt_v3",
+      "file": "hit_blunt_v3.ogg",
+      "description": "Blunt v3 — boom de maza pesada: caída sub saturada + knock + crujido",
+      "duration_s": 0.34,
+      "md5": "9c0871bb0316db93d22bde0376493c99"
+    },
+    {
+      "id": "hit_magic_v3",
+      "file": "hit_magic_v3.ogg",
+      "description": "Magic v3 — estallido arcano: brillo FM + trémolo + thump suave",
+      "duration_s": 0.45,
+      "md5": "ac57e1cc9154a314106b91cb842b893a"
+    },
+    {
+      "id": "dread_pulse",
+      "file": "dread_pulse.ogg",
+      "description": "Pulso de aura dread: viento nulo grave + campana muda",
+      "duration_s": 1.1,
+      "md5": "1d771a383e5be6d01d5e1d1bd992586f"
+    },
+    {
+      "id": "dread_break",
+      "file": "dread_break.ogg",
+      "description": "Ruptura del juramento: campanas mudas que resuelven a reposo (al morir el Eclipse-Binder)",
+      "duration_s": 2.2,
+      "md5": "f9859aed76412c0c9de05b223230f117"
+    },
+    {
+      "id": "music_menu",
+      "file": "music_menu.ogg",
+      "description": "Menú/hub — D eólico 72 BPM: drones, pads de metal lentos, cuerdas graves, tambores de guerra lejanos, coro en la 2ª vuelta. Loop sin costura.",
+      "duration_s": 80.0,
+      "md5": "9805d1394822f2992141cb7de39529dc",
+      "channels": 2,
+      "loop": true,
+      "peak": 0.746,
+      "suggested_volume": "master×0.4 (loader actual)"
+    },
+    {
+      "id": "music_battle_01",
+      "file": "music_battle_01.ogg",
+      "description": "Combate 01 — E frigio/menor 112 BPM: ostinato de cuerdas graves en corcheas, toms, stabs de quintas en metales. Bed bajo.",
+      "duration_s": 60.0,
+      "md5": "24d39547970fb7429050715a4ae50932",
+      "channels": 2,
+      "loop": true,
+      "peak": 0.322,
+      "suggested_volume": "0.22–0.28"
+    },
+    {
+      "id": "music_battle_02",
+      "file": "music_battle_02.ogg",
+      "description": "Combate 02 — C menor 100 BPM galope en tresillos (12/8): tambores de guerra pesados, coro \"ah\", metales graves. Bed bajo.",
+      "duration_s": 57.6,
+      "md5": "7a8480c5081d2ec2b7359ce8c744603f",
+      "channels": 2,
+      "loop": true,
+      "peak": 0.321,
+      "suggested_volume": "0.22–0.28"
+    },
+    {
+      "id": "music_battle_03",
+      "file": "music_battle_03.ogg",
+      "description": "Combate 03 — A dórico 120 BPM: cuerdas pulsantes en cuartas, frame drums suaves en semicorcheas, llamada de trompa, campana grave apagada. Bed bajo.",
+      "duration_s": 56.0,
+      "md5": "8039bd1fafa9c1f220c99f24934721f4",
+      "channels": 2,
+      "loop": true,
+      "peak": 0.342,
+      "suggested_volume": "0.22–0.28"
+    },
+    {
+      "id": "music_battle",
+      "file": "music_battle.ogg",
+      "description": "Alias para loader actual (art.js) — copia byte-idéntica de music_battle_01.ogg.",
+      "duration_s": 60.0,
+      "md5": "24d39547970fb7429050715a4ae50932",
+      "channels": 2,
+      "loop": true,
+      "peak": 0.322,
+      "suggested_volume": "0.22–0.28"
+    }
+  ],
+  "music": {
+    "menu": "music_menu",
+    "battle": "music_battle",
+    "battle_rotation": [
+      "music_battle_01",
+      "music_battle_02",
+      "music_battle_03"
+    ],
+    "battle_suggested_volume": [
+      0.22,
+      0.28
+    ],
+    "menu_volume_note": "master×0.4 ya en loader"
+  }
+}

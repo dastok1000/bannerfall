@@ -1,0 +1,13 @@
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# No publicar
+node_modules/
+*.exe
+*.bat
+*.ps1
+.env
+.env.*
+*.log
