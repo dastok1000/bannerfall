@@ -40,3 +40,6 @@ const UT = {}; UNIT_TYPES.forEach((t, i) => { UT[t.key] = i; });
 // array booleano de longitud NT a partir de una lista de claves: lockedExcept(['infantry','ranged'])
 const keysMask = (keys, v = true) => UNIT_TYPES.map(t => keys.includes(t.key) ? v : !v);
 const TRAIT_ALIAS = { smash: 'splash' };
+
+// Textos de teclado o de toque, según el aparato.
+function TH(desk, touch) { return (window.TouchUI && TouchUI.enabled) ? touch : desk; }

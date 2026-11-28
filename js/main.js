@@ -12,7 +12,9 @@
     const s = Math.min(aw / W, ah / H);
     canvas.style.width = Math.floor(W * s) + 'px'; canvas.style.height = Math.floor(H * s) + 'px';
   }
-  window.addEventListener('resize', fit); fit();
+  window.fitGame = fit;
+  window.addEventListener('resize', () => { if (!(window.TouchUI && TouchUI.enabled)) fit(); });
+  fit();
   // pausa automática al perder el foco (cambiar de ventana / pestaña)
   window.addEventListener('blur', () => { if (state === 'play' && !game.over && game.countdown <= 0) paused = true; });
   Input.init();

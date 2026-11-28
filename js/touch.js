@@ -21,10 +21,35 @@
   const TouchUI = {
     enabled: false,
     portrait: false,
+
     insets() {
       if (!this.enabled || this.portrait) return { l: 0, r: 0, t: 0, b: 0 };
-      const safeL = 0, safeR = 0, safeT = 0, safeB = 0;
-      return { l: 108 + safeL, r: 108 + safeR, t: 52 + safeT, b: 10 + safeB };
+      const GAP = 8, TOP = 48;
+      const measure = (id) => {
+        const el = document.getElementById(id);
+        if (!el || !el.classList.contains('on')) return 0;
+        const r = el.getBoundingClientRect();
+        return Math.ceil(r.width || 0);
+      };
+      const left = measure('tc-left');
+      const right = Math.max(measure('tc-right'), measure('tc-pause'));
+      const fs = document.getElementById('touch-fs');
+      const mid = document.getElementById('tc-mid');
+      let t = TOP;
+      if (fs) t = Math.max(t, Math.ceil(fs.getBoundingClientRect().height) + GAP);
+      if (mid && mid.classList.contains('on')) t = Math.max(t, Math.ceil(mid.getBoundingClientRect().height) + GAP);
+      let l = (left || 0) + GAP, r = (right || 0) + GAP, b = GAP;
+      // Si igualar márgenes no reduce el lienzo (el alto ya limita), céntralo.
+      const W = 1280, H = 720;
+      const s1 = Math.min((window.innerWidth - l - r) / W, (window.innerHeight - t - b) / H);
+      const side = Math.max(l, r);
+      const s2 = Math.min((window.innerWidth - 2 * side) / W, (window.innerHeight - t - b) / H);
+      if (s2 >= s1 - 1e-6) { l = r = side; }
+      return { l: l, r: r, t: t, b: b };
+    },
+    relayout() {
+      this.updatePortrait();
+      this.sync();
     },
   };
   window.TouchUI = TouchUI;
@@ -78,14 +103,12 @@
       if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape');
     } catch (err) { /* suele exigir pantalla completa; iOS y algunos Android no lo permiten */ }
     updateFSLabel();
-    updatePortrait();
-    const fitEv = window.TouchUI && document.getElementById('game');
-    window.dispatchEvent(new Event('resize'));
+    relayoutSoon();
   }
   function updateFSLabel() {
     const b = document.getElementById('touch-fs');
     if (!b) return;
-    b.textContent = document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa';
+    b.textContent = document.fullscreenElement ? 'Salir' : 'Pantalla completa';
   }
 
   function btn(id, label, cls) {
@@ -136,11 +159,11 @@
     const rightB = btn('touch-right', '▶', 'tc-right');
     const down = btn('touch-down', '▼', 'tc-down');
     dpad.append(up, leftB, rightB, down);
-    const rowL = document.createElement('div'); rowL.className = 'tc-row';
+    const rowL = document.createElement('div'); rowL.className = 'tc-col';
     const ok = btn('touch-ok', 'OK', 'ok wide');
     const back = btn('touch-back', 'Atrás', 'wide');
     rowL.append(back, ok);
-    const rowL2 = document.createElement('div'); rowL2.className = 'tc-row';
+    const rowL2 = document.createElement('div'); rowL2.className = 'tc-col';
     const spawn1 = btn('touch-j1-spawn', 'Sacar', 'ok wide');
     const charge1 = btn('touch-j1-charge', 'Carga', 'wide');
     rowL2.append(spawn1, charge1);
@@ -158,7 +181,7 @@
     const right2 = btn('touch-j2-right', '▶', 'tc-right');
     const down2 = btn('touch-j2-down', '▼', 'tc-down');
     dpad2.append(up2, left2, right2, down2);
-    const rowR = document.createElement('div'); rowR.className = 'tc-row';
+    const rowR = document.createElement('div'); rowR.className = 'tc-col';
     const spawn2 = btn('touch-j2-spawn', 'Sacar', 'ok wide');
     const charge2 = btn('touch-j2-charge', 'Carga', 'wide');
     rowR.append(spawn2, charge2);
@@ -282,13 +305,29 @@
     if (menuB) menuB.textContent = s.camp ? 'Mapa' : 'Menú';
     if (restart) restart.style.display = (s.paused || (s.over && !s.camp) || (s.over && s.camp)) ? '' : 'none';
     if (resume) resume.style.display = s.paused && !s.over ? '' : 'none';
-    // En controles, cualquier tecla (OK o Atrás) vuelve.
+    applyFit();
   };
 
-  function updatePortrait() {
+  let lastFitKey = '';
+  function applyFit() {
+    if (!TouchUI.enabled) return;
+    const ins = TouchUI.insets();
+    const key = [ins.l, ins.r, ins.t, ins.b, window.innerWidth, window.innerHeight, TouchUI.portrait ? 1 : 0].join(',');
+    if (key === lastFitKey) return;
+    lastFitKey = key;
+    if (typeof window.fitGame === 'function') window.fitGame();
+  }
+  TouchUI.updatePortrait = function () {
     const port = window.innerHeight > window.innerWidth;
     TouchUI.portrait = port;
     document.documentElement.classList.toggle('touch-portrait', port);
+  };
+  function updatePortrait() { TouchUI.updatePortrait(); }
+  function relayoutSoon() {
+    TouchUI.relayout();
+    requestAnimationFrame(() => TouchUI.relayout());
+    setTimeout(() => TouchUI.relayout(), 50);
+    setTimeout(() => TouchUI.relayout(), 200);
   }
 
   function guardGestures() {
@@ -309,12 +348,17 @@
     guardGestures();
     updatePortrait();
     updateFSLabel();
-    document.addEventListener('fullscreenchange', () => { updateFSLabel(); window.dispatchEvent(new Event('resize')); });
-    window.addEventListener('orientationchange', () => { updatePortrait(); window.dispatchEvent(new Event('resize')); });
-    window.addEventListener('resize', updatePortrait);
-    if (window.visualViewport) visualViewport.addEventListener('resize', updatePortrait);
+    document.addEventListener('fullscreenchange', () => { updateFSLabel(); relayoutSoon(); });
+    window.addEventListener('orientationchange', relayoutSoon);
+    window.addEventListener('resize', () => TouchUI.relayout());
+    if (window.visualViewport) {
+      visualViewport.addEventListener('resize', () => TouchUI.relayout());
+      visualViewport.addEventListener('scroll', () => TouchUI.relayout());
+    }
+    if (screen.orientation && screen.orientation.addEventListener) {
+      screen.orientation.addEventListener('change', relayoutSoon);
+    }
     this.sync();
-    window.dispatchEvent(new Event('resize'));
   };
 
   TouchUI.init();

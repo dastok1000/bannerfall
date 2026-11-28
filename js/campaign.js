@@ -324,7 +324,8 @@ function drawHub(ctx, hub, time) {
     inkTxt(ctx, 'no spamees uno solo. Saca tu Única.', px + pw / 2, py + M.h - 17, 12, '#a0621a', 'center', 'normal');
   }
   if (hub.msgT > 0) R.txt(ctx, hub.msg, W / 2, H - 22, 16, '#ffb86b');
-  else R.txt(ctx, 'A/D o ←/→ elegir territorio · W/S o ↑/↓ elegir acción · Espacio/Enter aceptar · Esc menú', W / 2, H - 22, 14, '#d9cfb8', 'center', true, 'normal');
+  else R.txt(ctx, TH('A/D o ←/→ elegir territorio · W/S o ↑/↓ elegir acción · Espacio/Enter aceptar · Esc menú',
+    'Flechas: territorio y acción · Toca OK para aceptar · Atrás para el menú'), W / 2, H - 22, 14, '#d9cfb8', 'center', true, 'normal');
 }
 function wrapInk(ctx, s, x, y, w, px, lh) {
   ctx.font = R.font(px, 'normal'); let line = '', yy = y;
@@ -371,7 +372,8 @@ function drawShop(ctx, time) {
   if (sel) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; roundRect(ctx, a.x + a.w / 2 - 170, by - 20, 340, 40, 10); ctx.stroke(); }
   R.txt(ctx, Shop.fightTarget != null && Campaign.attackable(Shop.fightTarget) ? `¡Atacar ${Campaign.terrName(Shop.fightTarget)}!` : 'Volver al mapa', a.x + a.w / 2, by, 19, sel ? '#2a1704' : '#f2ead8', 'center', false);
   if (Shop.msgT > 0) R.txt(ctx, Shop.msg, W / 2, H - 18, 17, '#ffb86b');
-  else R.txt(ctx, 'Flechas o WASD moverse · Espacio/Enter comprar · E/Shift/Tab ir a ¡Atacar! · Esc mapa', W / 2, H - 18, 14, '#d9cfb8', 'center', true, 'normal');
+  else R.txt(ctx, TH('Flechas o WASD moverse · Espacio/Enter comprar · E/Shift/Tab ir a ¡Atacar! · Esc mapa',
+    'Flechas para moverte · Toca OK para comprar · ¡Atacar! para combatir · Atrás para el mapa'), W / 2, H - 18, 14, '#d9cfb8', 'center', true, 'normal');
 }
 
 function drawShopCell(ctx, it, x, y, w, h, sel, icon, time) {
@@ -402,5 +404,5 @@ function drawCampaignDone(ctx, time) {
   R.txt(ctx, `${d.wins} victorias · ${d.losses} derrotas · ${d.earned} oro ganado`, W / 2, 506, 18, '#f2ead8', 'center', true, 'normal');
   const step = (W - 220) / Math.max(1, RACES.length - 1);
   RACES.forEach((r, i) => { const b = art('banner:' + r.id); if (b) drawFit(ctx, b, 110 + i * step, 690, 80, 110, i === d.race ? 1 : 0.45); });
-  R.txt(ctx, 'Enter / Espacio para volver al mapa (puedes seguir conquistando)', W / 2, 562, 16, '#bfb5a0', 'center', true, 'normal');
+  R.txt(ctx, TH('Enter / Espacio para volver al mapa (puedes seguir conquistando)', 'Toca OK para volver al mapa (puedes seguir conquistando)'), W / 2, 562, 16, '#bfb5a0', 'center', true, 'normal');
 }

@@ -197,10 +197,13 @@ function drawPlayerPanel(ctx, game, side) {
   ctx.fillStyle = p.chargeT > 0 ? '#ff7a3a' : ready ? (Math.floor(game.time * 5) % 2 ? '#fff6a8' : f.light) : f.main;
   roundRect(ctx, bx, by, Math.max(6, bw * k), bh, 6); ctx.fill();
   const camp = game.mode === 'campaign', isAI = !!game.ai[side];
-  const ck = isAI ? 'IA' : camp ? 'E/Shift' : side === 0 ? 'E' : 'Shift Der.';
+  const ck = isAI ? 'IA' : TH(camp ? 'E/Shift' : side === 0 ? 'E' : 'Shift Der.', 'Carga');
   const label = p.chargeT > 0 ? '¡CARGANDO!' : ready ? `¡CARGA LISTA! [${ck}]` : `Carga [${ck}]`;
   R.txt(ctx, label, bx + bw + 8, by + bh / 2, 13, ready || p.chargeT > 0 ? '#fff6a8' : '#ddd', 'left');
-  const hint = isAI ? `Rival controlado por la IA · ${DIFF_TXT(game.ai[side].diff)}` : camp ? 'WASD o flechas · Espacio/Enter sacar' : side === 0 ? 'W/S carril · A/D unidad · Espacio sacar' : '↑/↓ carril · ←/→ unidad · Enter sacar';
+  const hint = isAI ? `Rival controlado por la IA · ${DIFF_TXT(game.ai[side].diff)}` : TH(
+    camp ? 'WASD o flechas · Espacio/Enter sacar' : side === 0 ? 'W/S carril · A/D unidad · Espacio sacar' : '↑/↓ carril · ←/→ unidad · Enter sacar',
+    camp ? 'Flechas: carril y unidad · Sacar · Carga' : 'Flechas: carril y unidad · Sacar · Carga'
+  );
   R.txt(ctx, hint, ix, py + 74, 11, '#bfb5a0', 'left', false, 'normal');
   R.txt(ctx, `Bajas ${p.kills}  ·  Brechas ${p.breaches}`, side === 0 ? px + pw - 12 : px + pw - cardsW - 24, py + 74, 11, '#bfb5a0', 'right', false, 'normal');
 }
@@ -229,7 +232,10 @@ function drawMenu(ctx, menu, time) {
   const title = art('title');
   if (title) drawFit(ctx, title, W / 2, 268 + Math.sin(time * 1.5) * 3, 470, 268);
   else drawBannerTitle(ctx, W / 2, 170, 86, time, facs);
-  R.txt(ctx, `Batalla de carriles · ${RACES.length} razas · campaña contra la IA o 2 jugadores en un teclado`, W / 2, 284, 18, '#d9cfb8', 'center', true, 'normal');
+  R.txt(ctx, TH(
+    `Batalla de carriles · ${RACES.length} razas · campaña contra la IA o 2 jugadores en un teclado`,
+    `Batalla de carriles · ${RACES.length} razas · campaña contra la IA o 2 jugadores en el mismo móvil`
+  ), W / 2, 284, 18, '#d9cfb8', 'center', true, 'normal');
   // desfile de las razas jugables (7 en v3), repartidas a lo ancho bajo el menú
   const nP = RACES.length, step = (W - 220) / Math.max(1, nP - 1);
   RACES.forEach((r, i) => {
@@ -248,7 +254,7 @@ function drawMenu(ctx, menu, time) {
     R.txt(ctx, o.label, W / 2 + 10, y - (o.sub ? 7 : 0), 22, sel ? '#2a1704' : '#f2ead8', 'center', !sel);
     if (o.sub) R.txt(ctx, o.sub, W / 2 + 10, y + 13, 12, sel ? '#4a2a08' : '#bfb5a0', 'center', false, 'normal');
   });
-  R.txt(ctx, 'W/S o ↑/↓ para elegir · Espacio o Enter para aceptar', W / 2, 610, 15, '#bfb5a0', 'center', true, 'normal');
+  R.txt(ctx, TH('W/S o ↑/↓ para elegir · Espacio o Enter para aceptar', 'Usa las flechas para elegir · Toca OK para aceptar'), W / 2, 610, 15, '#bfb5a0', 'center', true, 'normal');
   if (menu.msg > 0) R.txt(ctx, menu.msgTxt || '', W / 2, 640, 16, '#ffb86b');
   R.txt(ctx, 'v3 · 7 jugables + Velados · Eclipse', W - 16, H - 16, 12, '#7a7466', 'right', false, 'normal');
 }
@@ -257,7 +263,10 @@ function drawMenu(ctx, menu, time) {
 function drawRaceSelect(ctx, sel, time) {
   dim(ctx, 0.78);
   R.txt(ctx, sel.solo ? 'CAMPAÑA · ELIGE TU RAZA' : 'ELIGE TU RAZA', W / 2, 52, 44, '#f5e2b0');
-  R.txt(ctx, sel.solo ? 'A/D o ←/→ elegir  ·  Espacio/Enter confirmar  ·  Esc volver' : 'J1: A/D + Espacio   ·   J2: ←/→ + Enter   ·   E / Shift der. cancelar   ·   Esc volver', W / 2, 92, 15, '#d9cfb8', 'center', true, 'normal');
+  R.txt(ctx, sel.solo
+    ? TH('A/D o ←/→ elegir  ·  Espacio/Enter confirmar  ·  Esc volver', 'Flechas: elegir raza  ·  Toca OK para confirmar  ·  Atrás para volver')
+    : TH('J1: A/D + Espacio   ·   J2: ←/→ + Enter   ·   E / Shift der. cancelar   ·   Esc volver',
+         'J1 y J2: flechas para elegir  ·  Toca Sacar de cada lado para confirmar  ·  Atrás para volver'), W / 2, 92, 15, '#d9cfb8', 'center', true, 'normal');
   // v3: 7 cartas (170 px). Textos envueltos dentro de la carta para no solapar (QA Kisame)
   const nR = RACES.length, gap = 8, cw = Math.floor((W - 40 - (nR - 1) * gap) / nR), ch = 470, x0 = (W - (nR * cw + (nR - 1) * gap)) / 2, y0 = 120;
   RACES.forEach((r, i) => {
@@ -331,7 +340,7 @@ function fitTxt(ctx, s, x, y, w, px, color, weight = 'normal') {
 function drawControls(ctx) {
   dim(ctx, 0.8);
   R.txt(ctx, 'CONTROLES', W / 2, 90, 44, '#f5e2b0');
-  const rows = [
+  const rows = TH([
     ['', 'JUGADOR 1 (izquierda)', 'JUGADOR 2 (derecha)'],
     ['Cambiar carril', 'W / S', '↑ / ↓'],
     ['Cambiar unidad', 'A / D', '← / →'],
@@ -341,7 +350,17 @@ function drawControls(ctx) {
     ['Volumen / mute', '−  =  0', ''],
     ['Reiniciar partida', 'R', ''],
     ['Elegir raza', 'A/D + Espacio', '←/→ + Enter'],
-  ];
+  ], [
+    ['', 'JUGADOR 1 (izquierda)', 'JUGADOR 2 (derecha)'],
+    ['Cambiar carril', '▲ / ▼ (J1)', '▲ / ▼ (J2)'],
+    ['Cambiar unidad', '◀ / ▶ (J1)', '◀ / ▶ (J2)'],
+    ['Sacar unidad', 'Sacar (J1)', 'Sacar (J2)'],
+    ['Carga (buff 6 s)', 'Carga (J1)', 'Carga (J2)'],
+    ['Pausa', 'Pausa', ''],
+    ['Volumen / mute', '−  +  Silencio', ''],
+    ['Reiniciar partida', 'Reiniciar', ''],
+    ['Elegir raza', 'Flechas + OK / Sacar', 'Flechas + Sacar (J2)'],
+  ]);
   rows.forEach((r, i) => {
     const y = 150 + i * 42;
     R.txt(ctx, r[0], 330, y, 20, '#d9cfb8', 'right', true, i ? 'normal' : 'bold');
@@ -352,10 +371,11 @@ function drawControls(ctx) {
     'Cada unidad que cruza el campo y llega a la muralla enemiga empuja la barra de territorio.',
     'Llena la barra para ganar. Si se acaba el tiempo, gana quien tenga más territorio.',
     'La carga se llena con el tiempo y con las bajas: tus tropas corren y pegan más fuerte.',
-    'Campaña (1 jugador): puedes usar WASD o las flechas, Espacio o Enter, E o cualquier Shift.',
+    TH('Campaña (1 jugador): puedes usar WASD o las flechas, Espacio o Enter, E o cualquier Shift.',
+      'Campaña (1 jugador): usa las flechas, Sacar y Carga. En VS hay un pad para cada jugador.'),
   ];
   lines.forEach((l, i) => R.txt(ctx, l, W / 2, 516 + i * 28, 16, '#f2ead8', 'center', true, 'normal'));
-  R.txt(ctx, 'Pulsa cualquier tecla para volver', W / 2, 666, 16, '#bfb5a0', 'center', true, 'normal');
+  R.txt(ctx, TH('Pulsa cualquier tecla para volver', 'Toca OK o Atrás para volver'), W / 2, 666, 16, '#bfb5a0', 'center', true, 'normal');
 }
 
 function drawOverlay(ctx, game, paused) {
@@ -368,17 +388,23 @@ function drawOverlay(ctx, game, paused) {
       const ti = game.opts.terr;
       R.txt(ctx, `${Campaign.terrName(ti)}  ·  rival ${game.fac[1].name} (${DIFF_TXT(Campaign.diffOf(ti))})  ·  ${TIERS[TERRS[ti].tier].txt}`, W / 2, H / 2 + 86, 19, '#f2ead8', 'center', true, 'bold');
       if (TERRS[ti].boss) R.txt(ctx, 'Pavor: tus tropas −12 % vel., carga −25 %, rasgos −15 % · mata al Vinculador del Eclipse para romperlo', W / 2, H / 2 + 172, 15, '#cfe8f0', 'center', true, 'normal');
-      R.txt(ctx, 'W/S o ↑/↓ carril · A/D o ←/→ unidad · Espacio/Enter sacar · E/Shift carga', W / 2, H / 2 + 114, 16, '#d9cfb8', 'center', true, 'normal');
+      R.txt(ctx, TH('W/S o ↑/↓ carril · A/D o ←/→ unidad · Espacio/Enter sacar · E/Shift carga',
+        'Flechas: carril y unidad · Toca Sacar · Toca Carga'), W / 2, H / 2 + 114, 16, '#d9cfb8', 'center', true, 'normal');
       if (TERRS[ti].tier === 0 || !Campaign.data.wins) R.txt(ctx, 'Consejo: cubre varios carriles — no spamees uno solo', W / 2, H / 2 + 146, 18, '#ffd889', 'center', true);
     } else
-    R.txt(ctx, `${game.fac[0].name}: W/S · A/D · Espacio · E        ${game.fac[1].name}: ↑/↓ · ←/→ · Enter · Shift der.`, W / 2, H / 2 + 86, 17, '#f2ead8', 'center', true, 'normal');
+    R.txt(ctx, TH(
+      `${game.fac[0].name}: W/S · A/D · Espacio · E        ${game.fac[1].name}: ↑/↓ · ←/→ · Enter · Shift der.`,
+      `${game.fac[0].name}: pad izquierdo        ${game.fac[1].name}: pad derecho`
+    ), W / 2, H / 2 + 86, 17, '#f2ead8', 'center', true, 'normal');
   }
   if (paused) {
     dim(ctx, 0.6);
     drawIcon(ctx, 'pause', W / 2, H / 2 - 120, 64);
     R.txt(ctx, 'PAUSA', W / 2, H / 2 - 50, 64, '#fff');
-    R.txt(ctx, game.mode === 'campaign' ? 'Esc/P continuar · R reiniciar batalla · M volver al mapa' : 'Esc/P continuar · R reiniciar · M menú', W / 2, H / 2 + 10, 20, '#d9cfb8', 'center', true, 'normal');
-    if (game.mode === 'campaign') R.txt(ctx, '⚠ Reiniciar (R) o volver al mapa (M) cuenta como DERROTA (sin oro)', W / 2, H / 2 + 42, 15, '#ffb86b', 'center', true, 'normal');
+    R.txt(ctx, game.mode === 'campaign'
+      ? TH('Esc/P continuar · R reiniciar batalla · M volver al mapa', 'Toca Continuar · Reiniciar batalla · Mapa')
+      : TH('Esc/P continuar · R reiniciar · M menú', 'Toca Continuar · Reiniciar · Menú'), W / 2, H / 2 + 10, 20, '#d9cfb8', 'center', true, 'normal');
+    if (game.mode === 'campaign') R.txt(ctx, TH('⚠ Reiniciar (R) o volver al mapa (M) cuenta como DERROTA (sin oro)', '⚠ Reiniciar o volver al mapa cuenta como DERROTA (sin oro)'), W / 2, H / 2 + 42, 15, '#ffb86b', 'center', true, 'normal');
     // master volume slider (teclado − / = · 0 mute)
     if (typeof AUDIO !== 'undefined') {
       const bx = W / 2 - 180, by = H / 2 + 88, bw = 360, bh = 16;
@@ -391,7 +417,7 @@ function drawOverlay(ctx, game, paused) {
       // knob
       const kx = bx + bw * vol;
       ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(kx, by + bh / 2, 9, 0, 7); ctx.fill();
-      R.txt(ctx, '− / = bajar·subir   ·   0 silenciar/activar (se guarda)', W / 2, by + 36, 14, '#bfb5a0', 'center', true, 'normal');
+      R.txt(ctx, TH('− / = bajar·subir   ·   0 silenciar/activar (se guarda)', 'Toca − / + para el volumen · Silencio para activar o callar'), W / 2, by + 36, 14, '#bfb5a0', 'center', true, 'normal');
     }
   }
   if (game.over) {
@@ -416,7 +442,12 @@ function drawOverlay(ctx, game, paused) {
       const why = game.why === 'territorio' ? 'Barra de territorio completada' : `Fin del tiempo · territorio ${Math.round(game.territory)}`;
       if (art('icon:gold')) drawIcon(ctx, 'gold', W / 2 - 150, H / 2 + 36, 24);
       R.txt(ctx, `+${rs.gold} oro  ·  ${why}`, W / 2 + 10, H / 2 + 36, 18, '#ffe27a', 'center', true, 'normal');
-      R.txt(ctx, rs.last ? (rs.epilogue ? 'Enter: ¡epílogo del Eclipse!' : 'Enter: ¡final de la campaña!') : won ? 'Enter: mapa de conquista / tienda' : 'Enter: mapa / tienda · R reintentar ya', W / 2, H / 2 + 72, 18, '#d9cfb8', 'center', true, 'normal');
+      R.txt(ctx, rs.last
+        ? TH(rs.epilogue ? 'Enter: ¡epílogo del Eclipse!' : 'Enter: ¡final de la campaña!',
+             rs.epilogue ? 'Toca OK: ¡epílogo del Eclipse!' : 'Toca OK: ¡final de la campaña!')
+        : won
+          ? TH('Enter: mapa de conquista / tienda', 'Toca OK: mapa de conquista / tienda')
+          : TH('Enter: mapa / tienda · R reintentar ya', 'Toca OK: mapa / tienda · Reiniciar para repetir'), W / 2, H / 2 + 72, 18, '#d9cfb8', 'center', true, 'normal');
       return;
     }
     const title = w < 0 ? '¡EMPATE!' : `¡VICTORIA ${wf.name.toUpperCase()}!`;
@@ -425,6 +456,6 @@ function drawOverlay(ctx, game, paused) {
     R.txt(ctx, sub, W / 2, H / 2 + 2, 22, '#fff', 'center', true, 'bold');
     const why = game.why === 'territorio' ? 'Barra de territorio completada' : `Fin del tiempo · territorio ${Math.round(game.territory)}`;
     R.txt(ctx, why, W / 2, H / 2 + 36, 18, '#f2ead8', 'center', true, 'normal');
-    R.txt(ctx, 'R revancha · M menú (cambiar razas)', W / 2, H / 2 + 72, 18, '#d9cfb8', 'center', true, 'normal');
+    R.txt(ctx, TH('R revancha · M menú (cambiar razas)', 'Toca Reiniciar para la revancha · Menú para cambiar razas'), W / 2, H / 2 + 72, 18, '#d9cfb8', 'center', true, 'normal');
   }
 }
