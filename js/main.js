@@ -75,9 +75,10 @@
     menu.opts = [
       { id: 'camp', icon: 'crown', label: d ? (d.done ? 'Campaña (completada)' : 'Continuar campaña') : 'Campaña (1 jugador)',
         sub: d ? `${RACES[d.race].name} · ${Campaign.ownedCount()}/${TERRS.length} territorios · capitales ${Campaign.capsTaken()}/${WIN_CAPS}${d.bossWon ? ' · ☾' : ''} · ${d.gold} oro` : 'Mapa de conquista contra 3 reinos (+ Eclipse), oro y tienda' },
-      { id: 'vs', icon: 'vs', label: 'VS local 2 jugadores', sub: 'mismo teclado' },
+      { id: 'vs', icon: 'vs', label: 'VS local 2 jugadores', sub: 'mismo teclado', subT: 'misma pantalla' },
       { id: 'mute', icon: 'settings', label: muted ? 'Sonido: silenciado' : 'Sonido: activado',
-        sub: muted ? 'Pulsa para activar · se guarda en este navegador' : `Volumen ${typeof AUDIO !== 'undefined' ? AUDIO.labelVol() : '75%'} · pulsa para silenciar (se guarda)` },
+        sub: muted ? 'Pulsa para activar · se guarda en este navegador' : `Volumen ${typeof AUDIO !== 'undefined' ? AUDIO.labelVol() : '75%'} · pulsa para silenciar (se guarda)`,
+        subT: muted ? 'Toca OK para activar · se guarda en este navegador' : `Volumen ${typeof AUDIO !== 'undefined' ? AUDIO.labelVol() : '75%'} · toca OK para silenciar (se guarda)` },
       { id: 'ctrl', icon: 'settings', label: 'Controles' },
     ];
   }
@@ -175,7 +176,7 @@
           else if (id === 'menu') { buildMenu(); state = 'menu'; }
           else if (id === 'new') {
             if (hub.confirm > 0) { Campaign.reset(); hub.target = null; hub.confirm = 0; buildMenu(); state = 'cselect'; sel.solo = true; sel.ok = [false, false]; sel.go = 0; sel.idx[1] = -1; }
-            else { hub.confirm = 2.5; hub.msg = '⚠ Se borrará el progreso: pulsa Espacio/Enter otra vez para confirmar'; hub.msgT = 2.5; }
+            else { hub.confirm = 2.5; hub.msg = TH('⚠ Se borrará el progreso: pulsa Espacio/Enter otra vez para confirmar', '⚠ Se borrará el progreso: toca OK otra vez para confirmar'); hub.msgT = 2.5; }
           }
         }
       } else if (state === 'shop') {

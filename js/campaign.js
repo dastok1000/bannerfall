@@ -315,7 +315,7 @@ function drawHub(ctx, hub, time) {
     ctx.fillStyle = warn ? (Math.floor(time * 6) % 2 ? 'rgba(192,57,43,0.95)' : 'rgba(150,40,30,0.95)') : sel ? 'rgba(232,163,58,0.95)' : 'rgba(58,38,18,0.85)';
     roundRect(ctx, px + 14, y - 18, pw - 28, 38, 9); ctx.fill();
     if (sel) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; roundRect(ctx, px + 14, y - 18, pw - 28, 38, 9); ctx.stroke(); }
-    const label = warn ? `¿Borrar? Pulsa otra vez (${Math.ceil(hub.confirm)})` : o.id === 'fight' && hub.target != null && TERRS[hub.target].boss && Campaign.attackable(hub.target) ? '☾ ¡Enfrentar a Los Velados!' : o.label;
+    const label = warn ? TH(`¿Borrar? Pulsa otra vez (${Math.ceil(hub.confirm)})`, `¿Borrar? Toca OK otra vez (${Math.ceil(hub.confirm)})`) : o.id === 'fight' && hub.target != null && TERRS[hub.target].boss && Campaign.attackable(hub.target) ? '☾ ¡Enfrentar a Los Velados!' : o.label;
     R.txt(ctx, label, px + pw / 2, y + 1, warn ? 14 : 16, warn ? '#fff' : sel ? '#2a1704' : '#f2ead8', 'center', false);
   });
   if (d.done) inkTxt(ctx, d.bossWon ? '¡Reinos y Eclipse conquistados!' : '¡Reinos conquistados!', px + pw / 2, py + M.h - 18, 14, '#3f7a2a');

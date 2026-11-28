@@ -32,7 +32,7 @@
         return Math.ceil(r.width || 0);
       };
       const left = measure('tc-left');
-      const right = Math.max(measure('tc-right'), measure('tc-pause'));
+      const right = Math.max(measure('tc-right'), measure('tc-pause'), measure('tc-shop'));
       const fs = document.getElementById('touch-fs');
       const mid = document.getElementById('tc-mid');
       let t = TOP;
@@ -49,6 +49,7 @@
     },
     relayout() {
       this.updatePortrait();
+      if (this.fitPad) this.fitPad();
       this.sync();
     },
   };
@@ -108,7 +109,7 @@
   function updateFSLabel() {
     const b = document.getElementById('touch-fs');
     if (!b) return;
-    b.textContent = document.fullscreenElement ? 'Salir' : 'Pantalla completa';
+    b.textContent = document.fullscreenElement ? 'Ventana' : 'Pantalla completa';
   }
 
   function btn(id, label, cls) {
@@ -159,11 +160,11 @@
     const rightB = btn('touch-right', '▶', 'tc-right');
     const down = btn('touch-down', '▼', 'tc-down');
     dpad.append(up, leftB, rightB, down);
-    const rowL = document.createElement('div'); rowL.className = 'tc-col';
+    const rowL = document.createElement('div'); rowL.className = 'tc-col'; rowL.id = 'tc-nav';
     const ok = btn('touch-ok', 'OK', 'ok wide');
     const back = btn('touch-back', 'Atrás', 'wide');
     rowL.append(back, ok);
-    const rowL2 = document.createElement('div'); rowL2.className = 'tc-col';
+    const rowL2 = document.createElement('div'); rowL2.className = 'tc-col'; rowL2.id = 'tc-play1';
     const spawn1 = btn('touch-j1-spawn', 'Sacar', 'ok wide');
     const charge1 = btn('touch-j1-charge', 'Carga', 'wide');
     rowL2.append(spawn1, charge1);
@@ -181,7 +182,7 @@
     const right2 = btn('touch-j2-right', '▶', 'tc-right');
     const down2 = btn('touch-j2-down', '▼', 'tc-down');
     dpad2.append(up2, left2, right2, down2);
-    const rowR = document.createElement('div'); rowR.className = 'tc-col';
+    const rowR = document.createElement('div'); rowR.className = 'tc-col'; rowR.id = 'tc-play2';
     const spawn2 = btn('touch-j2-spawn', 'Sacar', 'ok wide');
     const charge2 = btn('touch-j2-charge', 'Carga', 'wide');
     rowR.append(spawn2, charge2);
@@ -192,9 +193,16 @@
     mid.id = 'tc-mid';
     mid.className = 'tc-cluster';
     const pause = btn('touch-pause', 'Pausa', 'wide');
-    const atacar = btn('touch-atacar', '¡Atacar!', 'wide');
-    mid.append(pause, atacar);
+    mid.append(pause);
     pad.appendChild(mid);
+
+    // Tienda: «¡Atacar!» va a la derecha, lejos del d-pad.
+    const shop = document.createElement('div');
+    shop.id = 'tc-shop';
+    shop.className = 'tc-cluster';
+    const atacar = btn('touch-atacar', '¡Atacar!', 'ok wide');
+    shop.append(atacar);
+    pad.appendChild(shop);
 
     const pauseRow = document.createElement('div');
     pauseRow.id = 'tc-pause';
@@ -205,7 +213,9 @@
     const volDown = btn('touch-vol-down', '−', '');
     const volUp = btn('touch-vol-up', '+', '');
     const mute = btn('touch-mute', 'Silencio', 'wide');
-    pauseRow.append(resume, restart, menuB, volDown, volUp, mute);
+    const volRow = document.createElement('div'); volRow.className = 'tc-hrow'; volRow.id = 'tc-vol';
+    volRow.append(volDown, volUp);
+    pauseRow.append(resume, restart, menuB, volRow, mute);
     pad.appendChild(pauseRow);
 
     root.appendChild(pad);
@@ -267,20 +277,14 @@
     if (!this.enabled) return;
     updatePortrait();
     const s = snap();
-    const left = document.getElementById('tc-left');
-    const right = document.getElementById('tc-right');
-    const mid = document.getElementById('tc-mid');
-    const pauseRow = document.getElementById('tc-pause');
-    const cap1 = document.getElementById('tc-cap-j1');
-    const navRow = left && left.querySelector('.tc-row');
-    const playRow = left && left.querySelectorAll('.tc-row')[1];
-    const atacar = document.getElementById('touch-atacar');
-    const pause = document.getElementById('touch-pause');
-    const ok = document.getElementById('touch-ok');
-    const back = document.getElementById('touch-back');
-    const menuB = document.getElementById('touch-menu');
-    const restart = document.getElementById('touch-restart');
-    const resume = document.getElementById('touch-resume');
+    const $ = (id) => document.getElementById(id);
+    const left = $('tc-left'), right = $('tc-right'), mid = $('tc-mid');
+    const pauseRow = $('tc-pause'), shop = $('tc-shop');
+    const cap1 = $('tc-cap-j1'), cap2 = $('tc-cap-j2');
+    const navRow = $('tc-nav'), playRow = $('tc-play1');
+    const ok = $('touch-ok'), back = $('touch-back');
+    const spawn2 = $('touch-j2-spawn'), charge2 = $('touch-j2-charge');
+    const menuB = $('touch-menu'), restart = $('touch-restart'), resume = $('touch-resume');
 
     const inMenuLike = s.state === 'menu' || s.state === 'cselect' || s.state === 'hub' || s.state === 'shop' || s.state === 'controls' || s.state === 'cdone';
     const inSelectVS = s.state === 'select';
@@ -290,23 +294,88 @@
 
     show(left, inMenuLike || inSelectVS || showPlayPads || (inPlay && s.over));
     show(right, inSelectVS || (showPlayPads && s.vs));
-    show(mid, inPlay || s.state === 'shop');
+    show(mid, showPlayPads);
+    show(shop, s.state === 'shop');
     show(pauseRow, showPauseBar);
-    if (cap1) cap1.textContent = (inSelectVS || (s.vs && inPlay)) ? 'J1' : '';
-    if (playRow) playRow.style.display = (showPlayPads || inSelectVS) ? '' : 'none';
-    if (navRow) navRow.style.display = (inMenuLike || inSelectVS || s.over) ? '' : 'none';
-    if (atacar) atacar.style.display = s.state === 'shop' ? '' : 'none';
-    if (pause) pause.style.display = (inPlay && !s.over && !s.paused) ? '' : 'none';
-    if (ok) ok.style.display = (inMenuLike || inSelectVS || s.over) ? '' : 'none';
-    if (back) {
-      const needBack = s.state === 'select' || s.state === 'cselect' || s.state === 'hub' || s.state === 'shop' || s.state === 'controls' || s.state === 'cdone';
-      back.style.display = needBack ? '' : 'none';
-    }
+    const capTxt = (inSelectVS || (s.vs && inPlay)) ? 'J1' : '';
+    if (cap1) { cap1.textContent = capTxt; cap1.style.display = capTxt ? '' : 'none'; }
+    if (cap2) cap2.style.display = (inSelectVS || (s.vs && inPlay)) ? '' : 'none';
+    // Sacar/Carga solo en partida. En «Elige tu raza» VS, J1 confirma con OK y J2 con su OK (Enter).
+    disp(playRow, showPlayPads);
+    disp(navRow, inMenuLike || inSelectVS || s.over);
+    disp(ok, inMenuLike || inSelectVS || s.over);
+    disp(back, s.state === 'select' || s.state === 'cselect' || s.state === 'hub' || s.state === 'shop' || s.state === 'controls' || s.state === 'cdone');
+    if (spawn2) spawn2.textContent = inSelectVS ? 'OK' : 'Sacar';
+    disp(charge2, !inSelectVS);
     if (menuB) menuB.textContent = s.camp ? 'Mapa' : 'Menú';
-    if (restart) restart.style.display = (s.paused || (s.over && !s.camp) || (s.over && s.camp)) ? '' : 'none';
-    if (resume) resume.style.display = s.paused && !s.over ? '' : 'none';
+    disp(restart, s.paused || s.over);
+    disp(resume, s.paused && !s.over);
+    fitPad();
     applyFit();
   };
+
+  function disp(el, on) { if (el) el.style.display = on ? '' : 'none'; }
+
+  // Botones visibles de un grupo (para medir su caja real).
+  function visibleBtns(root) {
+    const out = [];
+    if (!root || !root.classList.contains('on')) return out;
+    root.querySelectorAll('.tc-btn').forEach((b) => {
+      const r = b.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) out.push(r);
+    });
+    return out;
+  }
+  function unionOf(rs) {
+    if (!rs.length) return null;
+    return rs.reduce((a, r) => ({ left: Math.min(a.left, r.left), top: Math.min(a.top, r.top), right: Math.max(a.right, r.right), bottom: Math.max(a.bottom, r.bottom) }),
+      { left: Infinity, top: Infinity, right: -Infinity, bottom: -Infinity });
+  }
+  function padFits() {
+    const W = window.innerWidth, H = window.innerHeight, M = 4;
+    const fs = document.getElementById('touch-fs');
+    const fsR = fs ? fs.getBoundingClientRect() : null;
+    const fsBottom = fsR && fsR.height ? fsR.bottom : 0;
+    const midU = unionOf(visibleBtns(document.getElementById('tc-mid')));
+    const checks = [
+      ['tc-left', midU ? midU.bottom + 6 : M],
+      ['tc-right', fsBottom + 6],
+      ['tc-pause', fsBottom + 6],
+      ['tc-shop', fsBottom + 6],
+      ['tc-mid', M],
+    ];
+    for (const [id, top] of checks) {
+      const u = unionOf(visibleBtns(document.getElementById(id)));
+      if (!u) continue;
+      if (u.top < top - 0.5 || u.bottom > H - M + 0.5 || u.left < -0.5 || u.right > W + 0.5) return false;
+    }
+    // Los dos pads de VS no pueden chocar en el centro.
+    const l = unionOf(visibleBtns(document.getElementById('tc-left')));
+    const r = unionOf(visibleBtns(document.getElementById('tc-right')));
+    if (l && r && l.right + 8 > r.left) return false;
+    return true;
+  }
+  // Ajusta el tamaño de los botones (44 → 36 px) y, si hace falta, pone las columnas lado a lado.
+  let lastPadKey = '';
+  function fitPad() {
+    const pad = document.getElementById('touch-pad');
+    if (!pad || TouchUI.portrait) return;
+    const vis = ['tc-left', 'tc-right', 'tc-mid', 'tc-pause', 'tc-shop', 'tc-nav', 'tc-play1', 'tc-cap-j1', 'touch-ok', 'touch-back', 'touch-restart', 'touch-resume', 'touch-j2-charge']
+      .map((id) => { const e = document.getElementById(id); return e ? ((e.classList.contains('on') ? 1 : 0) + (e.style.display === 'none' ? 'n' : 'y')) : '-'; }).join('');
+    const key = vis + '|' + window.innerWidth + 'x' + window.innerHeight + '|' + (document.fullscreenElement ? 1 : 0) + '|' + (document.getElementById('touch-fs') || {}).textContent;
+    if (key === lastPadKey) return;
+    lastPadKey = key;
+    for (const two of [false, true]) {
+      pad.classList.toggle('tc-two', two);
+      for (let b = 44; b >= 36; b -= 2) {
+        pad.style.setProperty('--b', b + 'px');
+        pad.style.setProperty('--g', (b >= 42 ? 8 : 6) + 'px');
+        if (padFits()) { TouchUI.padSize = b; TouchUI.padTwo = two; TouchUI.padOk = true; return; }
+      }
+    }
+    TouchUI.padSize = 36; TouchUI.padTwo = true; TouchUI.padOk = false;
+  }
+  TouchUI.fitPad = function () { lastPadKey = ''; fitPad(); };
 
   let lastFitKey = '';
   function applyFit() {

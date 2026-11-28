@@ -252,7 +252,7 @@ function drawMenu(ctx, menu, time) {
     ctx.strokeStyle = sel ? '#fff' : '#6a5a40'; ctx.lineWidth = 2; roundRect(ctx, W / 2 - 230, y - 25, 460, 50, 12); ctx.stroke();
     if (o.icon) drawIcon(ctx, o.icon, W / 2 - 196, y, 34);
     R.txt(ctx, o.label, W / 2 + 10, y - (o.sub ? 7 : 0), 22, sel ? '#2a1704' : '#f2ead8', 'center', !sel);
-    if (o.sub) R.txt(ctx, o.sub, W / 2 + 10, y + 13, 12, sel ? '#4a2a08' : '#bfb5a0', 'center', false, 'normal');
+    if (o.sub) R.txt(ctx, TH(o.sub, o.subT || o.sub), W / 2 + 10, y + 13, 12, sel ? '#4a2a08' : '#bfb5a0', 'center', false, 'normal');
   });
   R.txt(ctx, TH('W/S o ↑/↓ para elegir · Espacio o Enter para aceptar', 'Usa las flechas para elegir · Toca OK para aceptar'), W / 2, 610, 15, '#bfb5a0', 'center', true, 'normal');
   if (menu.msg > 0) R.txt(ctx, menu.msgTxt || '', W / 2, 640, 16, '#ffb86b');
@@ -266,7 +266,7 @@ function drawRaceSelect(ctx, sel, time) {
   R.txt(ctx, sel.solo
     ? TH('A/D o ←/→ elegir  ·  Espacio/Enter confirmar  ·  Esc volver', 'Flechas: elegir raza  ·  Toca OK para confirmar  ·  Atrás para volver')
     : TH('J1: A/D + Espacio   ·   J2: ←/→ + Enter   ·   E / Shift der. cancelar   ·   Esc volver',
-         'J1 y J2: flechas para elegir  ·  Toca Sacar de cada lado para confirmar  ·  Atrás para volver'), W / 2, 92, 15, '#d9cfb8', 'center', true, 'normal');
+         'J1 y J2: flechas para elegir  ·  Toca OK de cada lado para confirmar  ·  Atrás para volver'), W / 2, 92, 15, '#d9cfb8', 'center', true, 'normal');
   // v3: 7 cartas (170 px). Textos envueltos dentro de la carta para no solapar (QA Kisame)
   const nR = RACES.length, gap = 8, cw = Math.floor((W - 40 - (nR - 1) * gap) / nR), ch = 470, x0 = (W - (nR * cw + (nR - 1) * gap)) / 2, y0 = 120;
   RACES.forEach((r, i) => {
