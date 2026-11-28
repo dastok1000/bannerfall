@@ -4,7 +4,12 @@
   const canvas = document.getElementById('game');
   const ctx = canvas.getContext('2d');
   function fit() {
-    const s = Math.min(window.innerWidth / W, window.innerHeight / H);
+    const ins = (window.TouchUI && TouchUI.enabled) ? TouchUI.insets() : { l: 0, r: 0, t: 0, b: 0 };
+    const wrap = document.getElementById('wrap');
+    if (wrap) wrap.style.padding = (window.TouchUI && TouchUI.enabled) ? (ins.t + 'px ' + ins.r + 'px ' + ins.b + 'px ' + ins.l + 'px') : '';
+    const aw = Math.max(1, window.innerWidth - ins.l - ins.r);
+    const ah = Math.max(1, window.innerHeight - ins.t - ins.b);
+    const s = Math.min(aw / W, ah / H);
     canvas.style.width = Math.floor(W * s) + 'px'; canvas.style.height = Math.floor(H * s) + 'px';
   }
   window.addEventListener('resize', fit); fit();
@@ -215,6 +220,7 @@
     let dt = Math.min(0.1, (now - last) / 1000); last = now;
     if (typeof AUDIO !== 'undefined') { AUDIO.setCombat(state === 'play'); AUDIO.tick(dt); } // gate duro: demo de menú nunca suena
     handleKeys();
+    if (window.TouchUI && TouchUI.enabled) TouchUI.sync();
     acc += dt;
     // tope de sim steps si el tab se atascó (evita while gigante tras hitch)
     let steps = 0;
@@ -264,7 +270,7 @@
   }
   requestAnimationFrame(frame);
   window.__bannerfall = {
-    get game() { return game; }, get state() { return state; }, get demo() { return demo; }, sel, hub, menu,
+    get game() { return game; }, get state() { return state; }, get paused() { return paused; }, get demo() { return demo; }, sel, hub, menu,
     campaign: Campaign, shop: Shop, startStage: ti => startStage(ti), goHub: () => goHub(), art: () => Object.keys(ART.imgs).sort(), sprites: spriteStatus,
   };
 })();

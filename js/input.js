@@ -12,6 +12,13 @@ const Input = {
     window.addEventListener('keyup', e => this.down.delete(e.code));
     window.addEventListener('blur', () => this.down.clear());
   },
+  // Misma cola que el teclado: un toque = una pulsación; mantener no genera repeats.
+  press(code) {
+    if (this.down.has(code)) return;
+    this.pressed.push(code);
+    this.down.add(code);
+  },
+  release(code) { this.down.delete(code); },
   take() { const p = this.pressed; this.pressed = []; return p; },
 };
 const KEYS = [

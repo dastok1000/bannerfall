@@ -79,6 +79,13 @@ Cada uno elige una raza y confirma. El mapa se elige al azar. No hay oro ni tien
 
 Aelthir, Kharum, Valemark, Brutekar, Thraghul, Ossari y Ghorvak. Cada una tiene su campeón y un estilo distinto.
 
+
+## Controles táctiles (móvil)
+
+En un teléfono o tablet aparecen botones en pantalla para todo lo que hace el teclado: moverse, confirmar (Espacio o Intro), pausa, carga, volumen, y en VS un pad para cada jugador. Un toque equivale a una pulsación; mantener el botón es como mantener la tecla, sin repeticiones de más. El teclado no cambia.
+
+Al primer toque —o con el botón «Pantalla completa»— se pide pantalla completa y, si el navegador lo permite, se bloquea la orientación en horizontal. En vertical verás el aviso «Gira el móvil». No hay scroll ni zoom con el doble toque.
+
 ## Corrección de teclado (versión web)
 
 Tras cambiar de pantalla (por ejemplo, al elegir raza o al mapa), la primera pulsación de Espacio o Intro ya no se pierde. Una tecla que sigas pulsando no confirma dos veces. La forma de jugar no cambia.
